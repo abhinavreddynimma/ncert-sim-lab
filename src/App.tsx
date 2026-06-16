@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Atom, Cog, FlaskConical, Scale, Wrench } from 'lucide-react'
+import { Atom, Cog, FlaskConical, Rocket, Scale, Wrench } from 'lucide-react'
 import './App.css'
 import StirlingEngine from './StirlingEngine'
 import ConceptsLab from './ConceptsLab'
 import Levers from './Levers'
 import Torque from './Torque'
+import Kinematics from './Kinematics'
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(
@@ -34,6 +35,7 @@ const NAV = [
   { id: 'concepts', label: 'Class 7–12 concepts', icon: FlaskConical },
   { id: 'levers', label: 'Levers', icon: Scale },
   { id: 'torque', label: 'Torque', icon: Wrench },
+  { id: 'kinematics', label: 'Kinematics JEE', icon: Rocket },
 ]
 
 const PAGES = [
@@ -60,6 +62,12 @@ const PAGES = [
     icon: Wrench,
     title: 'Torque & the wrench',
     blurb: 'Turn of force — a nut, a wrench of variable length, and a grip applying force along the handle.',
+  },
+  {
+    id: 'kinematics',
+    icon: Rocket,
+    title: 'Kinematics JEE questions',
+    blurb: 'IIT-JEE kinematics problems with animated, interactive diagrams — projectiles, v–t graphs and relative motion.',
   },
 ]
 
@@ -102,6 +110,8 @@ function App() {
           <Levers />
         ) : route === 'torque' ? (
           <Torque />
+        ) : route === 'kinematics' ? (
+          <Kinematics />
         ) : (
           <section className="home">
             <div className="home__hero">

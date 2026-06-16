@@ -1,0 +1,325 @@
+.kin-page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) 24px 80px;
+  color: var(--paper);
+}
+
+/* ---- header ---- */
+.kin-header {
+  margin-bottom: 36px;
+}
+
+.kin-eyebrow {
+  margin: 0 0 12px;
+  color: var(--hot);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.kin-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.kin-lede {
+  margin: 16px 0 0;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.kin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.kin-meta span {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---- list + cards ---- */
+.kin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.kin-card {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.kin-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.kin-tag {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 138, 76, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 138, 76, 0.12);
+  color: var(--hot);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kin-num {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- visualization block ---- */
+.kin-viz {
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 60% 30%, rgba(60, 72, 100, 0.18), transparent 65%),
+    rgba(0, 0, 0, 0.22);
+}
+
+.kin-viz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.kin-viz--narrow svg {
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.kin-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.kin-btn {
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: linear-gradient(140deg, #ffd27a, #ff8a4c);
+  color: #0a0c12;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 150ms ease, transform 150ms ease;
+}
+
+.kin-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.kin-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+  flex: 1 1 150px;
+}
+
+.kin-slider > span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kin-slider > span b {
+  color: var(--hot);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-slider input[type='range'] {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--hot), rgba(255, 255, 255, 0.12));
+  cursor: pointer;
+}
+
+.kin-slider input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.kin-slider input[type='range']::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.kin-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.kin-readout span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.kin-readout b {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.kin-readout__live {
+  margin-left: auto;
+  color: var(--cold) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- question text ---- */
+.kin-q {
+  margin: 0 0 16px;
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+
+/* ---- options ---- */
+.kin-options {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.kin-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--paper);
+  font-size: 0.92rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.kin-option:hover {
+  border-color: rgba(255, 138, 76, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.kin-option__key {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.kin-option.is-correct {
+  border-color: rgba(127, 224, 166, 0.6);
+  background: rgba(127, 224, 166, 0.12);
+  color: var(--green);
+}
+
+.kin-option.is-correct .kin-option__key {
+  background: rgba(127, 224, 166, 0.2);
+  color: var(--green);
+}
+
+.kin-option.is-wrong {
+  border-color: rgba(255, 106, 88, 0.6);
+  background: rgba(255, 106, 88, 0.12);
+  color: var(--red);
+}
+
+.kin-option.is-wrong .kin-option__key {
+  background: rgba(255, 106, 88, 0.2);
+  color: var(--red);
+}
+
+/* ---- solution ---- */
+.kin-sol-toggle {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--hot);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
+}
+
+.kin-sol-toggle:hover {
+  border-color: rgba(255, 138, 76, 0.45);
+  background: rgba(255, 138, 76, 0.08);
+}
+
+.kin-solution {
+  margin: 14px 0 0;
+  padding: 14px 16px;
+  border-left: 2px solid var(--hot);
+  border-radius: 0 11px 11px 0;
+  background: rgba(255, 138, 76, 0.06);
+  color: var(--paper);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-btn,
+  .kin-card,
+  .kin-option,
+  .kin-sol-toggle {
+    transition: none;
+  }
+}

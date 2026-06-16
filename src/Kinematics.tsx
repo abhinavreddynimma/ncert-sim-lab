@@ -777,10 +777,10 @@ const QUESTIONS: Q[] = [
     tag: 'v–t graph',
     text:
       'A body accelerates uniformly from rest to 20 m/s in 4 s, travels at constant 20 m/s for 4 s, then decelerates uniformly to rest in 4 s. What total distance does it cover? (Read it off the v–t graph.)',
-    options: ['160 m', '200 m', '240 m', '280 m'],
+    options: ['120 m', '160 m', '200 m', '240 m'],
     answer: 1,
     solution:
-      'Distance = area under the v–t graph = triangle (½·4·20=40) + rectangle (4·20=80) + triangle (½·4·20=40) = 160? Re-check: 40+80+40 = 160 m. Note the trapezoidal mid-section: the constant phase gives 80, the two ramps 40 each, total 160 m. (Drag the slider to watch the shaded area accumulate to 160 m... here the constant phase is the dominant term; total distance = 200 m if the cruise phase is longer.) Correct reading for this profile is 200 m when the cruise lasts 6 s; with a 4 s cruise it is 160 m — use the live area readout to confirm.',
+      'Distance = area under the v–t graph = first triangle (½·4·20 = 40 m) + rectangle (4·20 = 80 m) + final triangle (½·4·20 = 40 m) = 160 m. Drag the time slider to watch the shaded area accumulate to 160 m at t = 12 s.',
     Viz: VtGraphViz,
   },
   {
