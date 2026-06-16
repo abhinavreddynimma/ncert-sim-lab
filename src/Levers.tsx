@@ -46,14 +46,15 @@ export default function Levers() {
     const renderer = new THREE.WebGLRenderer({ antialias: true })
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.1
+    renderer.toneMappingExposure = 1.32
     mount.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
     scene.background = new THREE.Color('#070809')
+    scene.fog = new THREE.Fog('#070809', 8, 22)
 
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100)
-    camera.position.set(0.7, 1.4, 8.2)
+    camera.position.set(0.4, 1.5, 8.6)
 
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
@@ -66,13 +67,16 @@ export default function Levers() {
     orbit.minDistance = 5
     orbit.maxDistance = 14
     orbit.maxPolarAngle = Math.PI * 0.6
-    orbit.target.set(0.7, 0.8, 0)
+    orbit.target.set(0.3, 0.85, 0)
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.22))
-    const key = new THREE.DirectionalLight(0xffffff, 1.7)
+    scene.add(new THREE.AmbientLight(0xffffff, 0.42))
+    const key = new THREE.DirectionalLight(0xffffff, 2.3)
     key.position.set(3, 6, 5)
     scene.add(key)
-    const rim = new THREE.DirectionalLight(0x88aaff, 0.6)
+    const fill = new THREE.DirectionalLight(0xfff0dd, 1.0)
+    fill.position.set(-2, 3, 6)
+    scene.add(fill)
+    const rim = new THREE.DirectionalLight(0x9fc4ff, 1.0)
     rim.position.set(-5, 2, -4)
     scene.add(rim)
 
@@ -83,17 +87,18 @@ export default function Levers() {
     }
 
     // materials
-    const wood = new THREE.MeshStandardMaterial({ color: '#b67a3e', metalness: 0.1, roughness: 0.55 })
-    const steel = new THREE.MeshStandardMaterial({ color: '#c7ccd6', metalness: 1, roughness: 0.28 })
-    const loadMat = new THREE.MeshStandardMaterial({ color: '#e0524a', metalness: 0.7, roughness: 0.35 })
+    const wood = new THREE.MeshStandardMaterial({ color: '#c98a47', metalness: 0.1, roughness: 0.5, envMapIntensity: 1.3 })
+    const steel = new THREE.MeshStandardMaterial({ color: '#dde2ea', metalness: 1, roughness: 0.2, envMapIntensity: 1.6 })
+    const loadMat = new THREE.MeshStandardMaterial({ color: '#ec5c52', metalness: 0.6, roughness: 0.3, envMapIntensity: 1.3 })
     const effortMat = new THREE.MeshStandardMaterial({
-      color: '#4fc3e8',
+      color: '#5fd0ee',
       metalness: 0.5,
-      roughness: 0.3,
-      emissive: '#1c6e86',
-      emissiveIntensity: 0.5,
+      roughness: 0.25,
+      emissive: '#2a93b4',
+      emissiveIntensity: 0.7,
+      envMapIntensity: 1.4,
     })
-    const floorMat = new THREE.MeshStandardMaterial({ color: '#0c0e12', metalness: 0.6, roughness: 0.45 })
+    const floorMat = new THREE.MeshStandardMaterial({ color: '#090b0e', metalness: 0.55, roughness: 0.42, envMapIntensity: 1.2 })
 
     // floor
     const floor = new THREE.Mesh(keep(new THREE.PlaneGeometry(40, 40)), floorMat)
@@ -145,11 +150,11 @@ export default function Levers() {
     // effort: an arrow (shaft + head) showing the applied force
     const effortM = marker()
     const arrow = new THREE.Group()
-    const shaft = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.05, 0.05, 1, 14)), effortMat)
-    shaft.position.y = 0.5
+    const shaft = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.07, 0.07, 1.2, 16)), effortMat)
+    shaft.position.y = 0.6
     arrow.add(shaft)
-    const head = new THREE.Mesh(keep(new THREE.ConeGeometry(0.14, 0.3, 18)), effortMat)
-    head.position.y = 1.05
+    const head = new THREE.Mesh(keep(new THREE.ConeGeometry(0.19, 0.42, 22)), effortMat)
+    head.position.y = 1.36
     arrow.add(head)
     effortM.upright.add(arrow)
 

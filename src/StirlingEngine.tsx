@@ -13,15 +13,15 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 // crank centre, crank radius, connecting-rod length (world units)
 const C = new THREE.Vector3(0, -0.12, 0)
 const CRANK_R = 0.3
-const ROD_L = 1.22
-const FLYWHEEL_R = 0.82
+const ROD_L = 1.5
+const FLYWHEEL_R = 0.86
 
 // cylinder axes, measured from +X. Hot on the left, cold on the right.
-const A_HOT = THREE.MathUtils.degToRad(132)
-const A_COLD = THREE.MathUtils.degToRad(48)
-const BORE_R = 0.22
-const CYL_LEN = 1.2
-const CYL_CENTER = 1.5 // distance of cylinder mid-point from crank centre
+const A_HOT = THREE.MathUtils.degToRad(118)
+const A_COLD = THREE.MathUtils.degToRad(62)
+const BORE_R = 0.185
+const CYL_LEN = 1.55
+const CYL_CENTER = 1.68 // distance of cylinder mid-point from crank centre
 const CYL_TOP = CYL_CENTER + CYL_LEN / 2 // closed (hot/cold) end
 
 const HOT_COLOR = new THREE.Color('#ff6a2c')
@@ -86,14 +86,14 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
     const renderer = new THREE.WebGLRenderer({ antialias: true })
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio))
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.15
+    renderer.toneMappingExposure = 1.35
     mount.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-    scene.background = new THREE.Color('#06070b')
+    scene.background = new THREE.Color('#0a0c10')
 
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
-    camera.position.set(1.9, 0.85, 4.7)
+    camera.position.set(1.7, 1.0, 6.6)
 
     // studio reflections from a procedural room — no external HDR needed
     const pmrem = new THREE.PMREMGenerator(renderer)
@@ -107,14 +107,17 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
     controlsOrbit.minDistance = 3
     controlsOrbit.maxDistance = 9
     controlsOrbit.maxPolarAngle = Math.PI * 0.62
-    controlsOrbit.target.set(0, 0.45, 0)
+    controlsOrbit.target.set(0, 0.72, 0)
 
     // ---- lighting -------------------------------------------------
-    scene.add(new THREE.AmbientLight(0xffffff, 0.18))
-    const key = new THREE.DirectionalLight(0xffffff, 1.6)
+    scene.add(new THREE.AmbientLight(0xffffff, 0.4))
+    const key = new THREE.DirectionalLight(0xffffff, 2.4)
     key.position.set(3, 5, 4)
     scene.add(key)
-    const rim = new THREE.DirectionalLight(0x88aaff, 0.7)
+    const fill = new THREE.DirectionalLight(0xfff0dd, 1.1)
+    fill.position.set(-2, 3, 5)
+    scene.add(fill)
+    const rim = new THREE.DirectionalLight(0x9fc4ff, 1.1)
     rim.position.set(-4, 2, -3)
     scene.add(rim)
     const burnerLight = new THREE.PointLight(0xff5a1e, 0, 6, 2)
@@ -131,9 +134,9 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
     }
 
     // ---- materials ------------------------------------------------
-    const brass = new THREE.MeshStandardMaterial({ color: '#caa24a', metalness: 1, roughness: 0.22 })
-    const brassDark = new THREE.MeshStandardMaterial({ color: '#8a6f2a', metalness: 1, roughness: 0.35 })
-    const steel = new THREE.MeshStandardMaterial({ color: '#cfd4dc', metalness: 1, roughness: 0.25 })
+    const brass = new THREE.MeshStandardMaterial({ color: '#edc25e', metalness: 1, roughness: 0.15, envMapIntensity: 1.6 })
+    const brassDark = new THREE.MeshStandardMaterial({ color: '#a8842f', metalness: 1, roughness: 0.3, envMapIntensity: 1.4 })
+    const steel = new THREE.MeshStandardMaterial({ color: '#e2e7ee', metalness: 1, roughness: 0.16, envMapIntensity: 1.7 })
     const glassMats: THREE.MeshPhysicalMaterial[] = []
     const makeGlass = () => {
       const m = new THREE.MeshPhysicalMaterial({
@@ -147,6 +150,7 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
         opacity: 1,
         clearcoat: 1,
         clearcoatRoughness: 0.06,
+        envMapIntensity: 1.5,
       })
       glassMats.push(m)
       return m
@@ -161,12 +165,12 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
 
     // ---- flywheel + crank ----------------------------------------
     const flywheel = new THREE.Group()
-    const rim3d = new THREE.Mesh(track(new THREE.TorusGeometry(FLYWHEEL_R, 0.07, 24, 96)), brass)
+    const rim3d = new THREE.Mesh(track(new THREE.TorusGeometry(FLYWHEEL_R, 0.05, 28, 140)), brass)
     flywheel.add(rim3d)
-    const hub = new THREE.Mesh(track(new THREE.CylinderGeometry(0.13, 0.13, 0.22, 32)), brass)
+    const hub = new THREE.Mesh(track(new THREE.CylinderGeometry(0.1, 0.1, 0.16, 32)), brass)
     hub.rotation.x = Math.PI / 2
     flywheel.add(hub)
-    const spokeGeo = track(new THREE.BoxGeometry(0.05, FLYWHEEL_R * 2 - 0.1, 0.06))
+    const spokeGeo = track(new THREE.BoxGeometry(0.032, FLYWHEEL_R * 2 - 0.1, 0.045))
     for (let i = 0; i < 4; i++) {
       const spoke = new THREE.Mesh(spokeGeo, brass)
       spoke.rotation.z = (i * Math.PI) / 4
@@ -255,7 +259,20 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
     const coldTop = along(A_COLD, CYL_TOP)
     const arcMid = hotTop.clone().add(coldTop).multiplyScalar(0.5).add(new THREE.Vector3(0, 0.55, 0))
     const tubeCurve = new THREE.CatmullRomCurve3([hotTop, arcMid, coldTop])
-    const tube = new THREE.Mesh(track(new THREE.TubeGeometry(tubeCurve, 64, 0.09, 20, false)), makeGlass())
+    const tubeMat = new THREE.MeshPhysicalMaterial({
+      color: '#eef4f8',
+      metalness: 0,
+      roughness: 0.32,
+      transmission: 0.55,
+      thickness: 0.6,
+      ior: 1.5,
+      clearcoat: 1,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 1.8,
+      transparent: true,
+      opacity: 1,
+    })
+    const tube = new THREE.Mesh(track(new THREE.TubeGeometry(tubeCurve, 96, 0.08, 24, false)), tubeMat)
     engine.add(tube)
 
     // ---- working-gas particles -----------------------------------
@@ -267,7 +284,7 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
       coldTop,
       along(A_COLD, CYL_CENTER - 0.3),
     ])
-    const COUNT = 1500
+    const COUNT = 650
     const positions = new Float32Array(COUNT * 3)
     const colors = new Float32Array(COUNT * 3)
     const baseU = new Float32Array(COUNT)
@@ -276,9 +293,9 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
     for (let i = 0; i < COUNT; i++) {
       const u = Math.random()
       baseU[i] = u
-      jitter[i * 3] = (Math.random() - 0.5) * BORE_R * 1.4
-      jitter[i * 3 + 1] = (Math.random() - 0.5) * BORE_R * 1.4
-      jitter[i * 3 + 2] = (Math.random() - 0.5) * BORE_R * 1.4
+      jitter[i * 3] = (Math.random() - 0.5) * BORE_R * 0.8
+      jitter[i * 3 + 1] = (Math.random() - 0.5) * BORE_R * 0.8
+      jitter[i * 3 + 2] = (Math.random() - 0.5) * BORE_R * 0.8
       if (u < 0.4) tmpColor.copy(HOT_COLOR).lerp(WARM_COLOR, u / 0.4)
       else tmpColor.copy(WARM_COLOR).lerp(COLD_COLOR, (u - 0.4) / 0.6)
       colors[i * 3] = tmpColor.r
@@ -290,7 +307,7 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
     gasGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
     const spriteTex = track(makeSpriteTexture())
     const gasMat = new THREE.PointsMaterial({
-      size: 0.07,
+      size: 0.05,
       map: spriteTex,
       vertexColors: true,
       transparent: true,
@@ -400,7 +417,7 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
           arr[i * 3 + 2] = gasPos.z + jitter[i * 3 + 2]
         }
         gasGeo.attributes.position.needsUpdate = true
-        gasMat.opacity = 0.35 + heat01 * 0.5
+        gasMat.opacity = 0.18 + heat01 * 0.32
       }
 
       if (spin) controlsOrbit.autoRotate = false
@@ -429,6 +446,7 @@ export default function StirlingEngine({ reducedMotion }: { reducedMotion: boole
       steel.dispose()
       hotPistonMat.dispose()
       glassMats.forEach((m) => m.dispose())
+      tubeMat.dispose()
       gasMat.dispose()
       ;(burner.material as THREE.Material).dispose()
       pmrem.dispose()

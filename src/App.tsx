@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Atom, Cog, FlaskConical, Scale } from 'lucide-react'
+import { Atom, Cog, FlaskConical, Scale, Wrench } from 'lucide-react'
 import './App.css'
 import StirlingEngine from './StirlingEngine'
 import ConceptsLab from './ConceptsLab'
 import Levers from './Levers'
+import Torque from './Torque'
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(
@@ -32,6 +33,7 @@ const NAV = [
   { id: 'stirling', label: 'Stirling engine', icon: Cog },
   { id: 'concepts', label: 'Class 7–12 concepts', icon: FlaskConical },
   { id: 'levers', label: 'Levers', icon: Scale },
+  { id: 'torque', label: 'Torque', icon: Wrench },
 ]
 
 const PAGES = [
@@ -52,6 +54,12 @@ const PAGES = [
     icon: Scale,
     title: 'Levers & the fulcrum',
     blurb: 'The three classes of lever, set by where the fulcrum, load and effort sit along the beam.',
+  },
+  {
+    id: 'torque',
+    icon: Wrench,
+    title: 'Torque & the wrench',
+    blurb: 'Turn of force — a nut, a wrench of variable length, and a grip applying force along the handle.',
   },
 ]
 
@@ -92,6 +100,8 @@ function App() {
           <ConceptsLab reducedMotion={reducedMotion} />
         ) : route === 'levers' ? (
           <Levers />
+        ) : route === 'torque' ? (
+          <Torque />
         ) : (
           <section className="home">
             <div className="home__hero">
