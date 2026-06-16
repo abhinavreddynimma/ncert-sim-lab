@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { Atom, Cog, FlaskConical, Rocket, Scale, Wrench } from 'lucide-react'
+import { Atom, Cog, FlaskConical, Hammer, Rocket, Scale, Wrench } from 'lucide-react'
 import './App.css'
 import StirlingEngine from './StirlingEngine'
 import ConceptsLab from './ConceptsLab'
 import Levers from './Levers'
 import Torque from './Torque'
 import Kinematics from './Kinematics'
+import SimpleMachines from './SimpleMachines'
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(
@@ -36,6 +37,7 @@ const NAV = [
   { id: 'levers', label: 'Levers', icon: Scale },
   { id: 'torque', label: 'Torque', icon: Wrench },
   { id: 'kinematics', label: 'Kinematics JEE', icon: Rocket },
+  { id: 'simple-machines', label: 'Simple machines', icon: Hammer },
 ]
 
 const PAGES = [
@@ -68,6 +70,12 @@ const PAGES = [
     icon: Rocket,
     title: 'Kinematics JEE questions',
     blurb: 'IIT-JEE kinematics problems with animated, interactive diagrams — projectiles, v–t graphs and relative motion.',
+  },
+  {
+    id: 'simple-machines',
+    icon: Hammer,
+    title: 'Simple machines',
+    blurb: 'The six classical machines — lever, wheel & axle, pulley, inclined plane, wedge and screw — each an animated render.',
   },
 ]
 
@@ -112,6 +120,8 @@ function App() {
           <Torque />
         ) : route === 'kinematics' ? (
           <Kinematics />
+        ) : route === 'simple-machines' ? (
+          <SimpleMachines />
         ) : (
           <section className="home">
             <div className="home__hero">
