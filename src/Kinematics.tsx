@@ -303,7 +303,7 @@ function ChaseViz() {
   useEffect(() => {
     if (!playing) return
     let start: number | null = null
-    const factor = 8 // sim-seconds per real second
+    const factor = 2 // sim-seconds per real second (slowed so it is easy to follow)
     const tick = (now: number) => {
       if (start === null) start = now
       const elapsed = ((now - start) / 1000) * factor
@@ -331,13 +331,37 @@ function ChaseViz() {
     <div className="kin-viz">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Truck and car chase on a road">
         <line x1="20" y1={trackY + 14} x2={W - 20} y2={trackY + 14} stroke="var(--muted)" strokeWidth="1.5" />
+        <line
+          x1="20"
+          y1={trackY + 14}
+          x2={W - 20}
+          y2={trackY + 14}
+          stroke="var(--muted)"
+          strokeWidth="1.5"
+          strokeDasharray="2 8"
+          opacity="0.5"
+        />
+        {/* truck: cargo box + cab + three wheels */}
         <g ref={truckRef} transform={`translate(${truckX0} ${trackY})`}>
-          <rect x="-14" y="-2" width="28" height="14" rx="2" fill="var(--cold)" />
-          <text x="0" y="-6" textAnchor="middle" fontSize="8" fill="var(--cold)">truck</text>
+          <text x="-3" y="-10" textAnchor="middle" fontSize="7" fontWeight="700" fill="var(--cold)">truck</text>
+          <rect x="-22" y="-6" width="28" height="18" rx="2" fill="var(--cold)" />
+          <rect x="-19" y="-3" width="22" height="6" rx="1" fill="rgba(10,12,18,0.28)" />
+          <path d="M6 12 L6 0 L14 0 L20 6 L20 12 Z" fill="var(--cold)" />
+          <path d="M8 5 L8 1.5 L13 1.5 L16.5 5 Z" fill="rgba(10,12,18,0.5)" />
+          <circle cx="-14" cy="11.5" r="3.2" fill="#15171d" stroke="#6b7280" strokeWidth="1" />
+          <circle cx="2" cy="11.5" r="3.2" fill="#15171d" stroke="#6b7280" strokeWidth="1" />
+          <circle cx="15" cy="11.5" r="3.2" fill="#15171d" stroke="#6b7280" strokeWidth="1" />
         </g>
+        {/* car: body + cabin + windows + two wheels */}
         <g ref={carRef} transform={`translate(${carX0} ${trackY})`}>
-          <rect x="-10" y="2" width="20" height="10" rx="2" fill="var(--hot)" />
-          <text x="0" y="-2" textAnchor="middle" fontSize="8" fill="var(--hot)">car</text>
+          <text x="0" y="-8" textAnchor="middle" fontSize="7" fontWeight="700" fill="var(--hot)">car</text>
+          <path
+            d="M-16 12 L-16 6 Q-16 4 -14 4 L-5 4 L-1 -2 L7 -2 L10 4 L14 4 Q16 4 16 6 L16 12 Z"
+            fill="var(--hot)"
+          />
+          <path d="M-3 3.5 L-0.5 -0.2 L5 -0.2 L7 3.5 Z" fill="rgba(10,12,18,0.55)" />
+          <circle cx="-9" cy="11.5" r="2.9" fill="#15171d" stroke="#6b7280" strokeWidth="1" />
+          <circle cx="9" cy="11.5" r="2.9" fill="#15171d" stroke="#6b7280" strokeWidth="1" />
         </g>
       </svg>
       <div className="kin-controls">
