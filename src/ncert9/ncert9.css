@@ -1,0 +1,246 @@
+/* ------------------------------------------------------------------ *
+ * Shared styles for the NCERT Class 9 Physics chapter pages.
+ * Chapter components (Motion/Force/Gravitation/WorkEnergy/Sound) use
+ * ONLY these classes + the global CSS variables from App.css
+ * (--bg --paper --muted --hot --cold --green --red --line). Do not
+ * redefine those variables or restyle body here.
+ * ------------------------------------------------------------------ */
+
+.n9-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 60px) 24px 90px;
+}
+
+.n9-page-head h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.n9-page-head .n9-eyebrow {
+  margin: 0 0 10px;
+  color: var(--hot);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.n9-page-head p {
+  margin: 16px 0 0;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+
+/* chapter quick-nav */
+.n9-chapnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 8px;
+}
+
+.n9-chapnav a {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.n9-chapnav a:hover {
+  border-color: rgba(255, 138, 76, 0.5);
+  color: var(--hot);
+}
+
+/* a chapter block */
+.n9-chapter {
+  margin-top: 56px;
+  scroll-margin-top: 72px;
+}
+
+.n9-chapter-head {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+
+.n9-chapter-head .n9-kicker {
+  color: var(--cold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.n9-chapter-head h2 {
+  margin: 6px 0 0;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 700;
+}
+
+.n9-chapter-head p {
+  margin: 10px 0 0;
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* figure cards grid */
+.n9-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.n9-fig {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.n9-fig-cap {
+  margin: 0 0 4px;
+  color: var(--cold);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.n9-fig-title {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.n9-fig-viz {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2));
+}
+
+.n9-fig-viz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.n9-fig-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+/* controls */
+.n9-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.n9-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--paper);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.n9-btn:hover {
+  border-color: rgba(255, 138, 76, 0.5);
+  color: var(--hot);
+}
+
+.n9-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 130px;
+  flex: 1 1 130px;
+}
+
+.n9-field label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.n9-field label b {
+  color: var(--hot);
+  font-variant-numeric: tabular-nums;
+}
+
+.n9-field input[type='range'] {
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--hot), rgba(255, 255, 255, 0.12));
+  cursor: pointer;
+}
+
+.n9-field input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.n9-field input[type='range']::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.n9-readout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.n9-readout b {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n9-fig-viz * {
+    transition: none !important;
+  }
+}

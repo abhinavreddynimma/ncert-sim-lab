@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Atom, Cog, FlaskConical, Hammer, Rocket, Scale, Wrench } from 'lucide-react'
+import { Atom, BookText, Cog, FlaskConical, Hammer, Rocket, Scale, Wrench } from 'lucide-react'
 import './App.css'
 import StirlingEngine from './StirlingEngine'
 import ConceptsLab from './ConceptsLab'
@@ -7,6 +7,7 @@ import Levers from './Levers'
 import Torque from './Torque'
 import Kinematics from './Kinematics'
 import SimpleMachines from './SimpleMachines'
+import Ncert9 from './Ncert9'
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(
@@ -38,6 +39,7 @@ const NAV = [
   { id: 'torque', label: 'Torque', icon: Wrench },
   { id: 'kinematics', label: 'Kinematics JEE', icon: Rocket },
   { id: 'simple-machines', label: 'Simple machines', icon: Hammer },
+  { id: 'ncert9', label: 'NCERT Class 9', icon: BookText },
 ]
 
 const PAGES = [
@@ -76,6 +78,12 @@ const PAGES = [
     icon: Hammer,
     title: 'Simple machines',
     blurb: 'The six classical machines — lever, wheel & axle, pulley, inclined plane, wedge and screw — each an animated render.',
+  },
+  {
+    id: 'ncert9',
+    icon: BookText,
+    title: 'NCERT Class 9 Physics',
+    blurb: 'Motion, Force, Gravitation, Work & Energy and Sound — every textbook diagram rebuilt as an interactive render.',
   },
 ]
 
@@ -122,6 +130,8 @@ function App() {
           <Kinematics />
         ) : route === 'simple-machines' ? (
           <SimpleMachines />
+        ) : route === 'ncert9' ? (
+          <Ncert9 />
         ) : (
           <section className="home">
             <div className="home__hero">
